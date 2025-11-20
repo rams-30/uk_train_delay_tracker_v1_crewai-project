@@ -1,0 +1,24 @@
+[project]
+name = "uk_train_delay_tracker"
+version = "0.1.0"
+description = "uk_train_delay_tracker using crewAI"
+authors = [{ name = "Your Name", email = "you@example.com" }]
+requires-python = ">=3.10,<3.14"
+dependencies = [
+    "crewai[litellm,tools]==1.4.1",
+]
+
+[project.scripts]
+uk_train_delay_tracker = "uk_train_delay_tracker.main:run"
+run_crew = "uk_train_delay_tracker.main:run"
+train = "uk_train_delay_tracker.main:train"
+replay = "uk_train_delay_tracker.main:replay"
+test = "uk_train_delay_tracker.main:test"
+run_with_trigger = "uk_train_delay_tracker.main:run_with_trigger"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.crewai]
+type = "crew"

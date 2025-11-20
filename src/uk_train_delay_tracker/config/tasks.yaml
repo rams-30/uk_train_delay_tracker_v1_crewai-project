@@ -1,0 +1,52 @@
+---
+fetch_train_timing_data:
+  description: 'Use the improved UK Train Data Fetcher tool to get **real-time live
+    departure data** from {station_code} to {destination_code} **starting from the
+    current timestamp** until midnight. **IMPORTANT: When calling the tool, pass an
+    empty time parameter or explicitly pass the current time to ensure the data starts
+    from NOW, not from noon or any fixed time.** Collect comprehensive information
+    including: exact station names (not just codes), departure/arrival times, accurate
+    journey durations, train operators/providers (e.g., Avanti West Coast, CrossCountry,
+    Chiltern Railways), platforms, delay status, and live updates. Ensure you capture
+    the full station names like "Birmingham New Street" and "London Euston" rather
+    than just codes.'
+  expected_output: Complete daily train departure schedule **starting from the current
+    timestamp** until midnight with real-time data including departure times (from
+    NOW onwards only), destinations, platforms, delay information, service status,
+    operator details, and current time reference for {station_code} to {destination_code}
+    route
+  agent: train_data_collector
+analyze_delay_status:
+  description: 'Analyze the fetched train timing data for the entire remaining day
+    (current time until midnight) to classify each service into categories: On Time
+    (0-2 min delay), Minor Delay (3-5 min), Significant Delay (6-15 min), Major Delay
+    (16+ min), or Cancelled. Identify any patterns or widespread disruptions affecting
+    multiple services throughout the day, including peak/off-peak performance differences.'
+  expected_output: Structured analysis categorizing all daily services by delay severity,
+    with counts of affected trains and identification of any systemic issues, patterns,
+    or time-based trends from now until midnight
+  agent: delay_analyzer
+  context:
+  - fetch_train_timing_data
+generate_html_travel_advisory_report:
+  description: 'Create a comprehensive, visually appealing HTML travel advisory report
+    for the specific journey with **exact station names** and **train operators**
+    based on full day route analysis **starting from the current time**. Include:
+    1) Journey overview showing full station names (e.g., "Birmingham New Street to
+    London Euston"), 2) Complete schedule with train operators (Avanti West Coast,
+    CrossCountry, etc.), **accurate journey durations**, departure/arrival times from
+    current timestamp until midnight, 3) Color-coded delay status for each service,
+    4) Best journey recommendations showing operators and correct travel times, 5)
+    Peak vs off-peak analysis, 6) Alternative route suggestions with different operators.
+    Format as a beautiful, responsive HTML page with station names, operators, and
+    correct durations prominently displayed.'
+  expected_output: 'A complete HTML page report featuring: route-specific full-day
+    journey planner **from the current timestamp until midnight**, comprehensive departure
+    timetable showing {station_code} to {destination_code} services organized by remaining
+    time periods with arrival times and durations, current time stamp display, color-coded
+    delay indicators, time-based journey recommendations for remaining services, peak/off-peak
+    insights, alternative options, and responsive CSS styling for optimal real-time
+    viewing'
+  agent: travel_advisory_reporter
+  context:
+  - analyze_delay_status
